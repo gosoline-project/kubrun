@@ -19,13 +19,17 @@ jobs:
       packages: write
     steps:
     - uses: actions/checkout@v4
+      with:
+        persist-credentials: ${{ github.event_name == 'push' }}
     - uses: mr-smithers-excellent/docker-build-push@v6
-      name: Build & push Docker image
+      name: Build Docker image (publish on push only)
       with:
         image: ${{ env.IMAGE_NAME }}
         registry: ${{ env.REGISTRY }}
-        addLatest: true
+        addLatest: ${{ github.event_name == 'push' }}
         multiPlatform: true
         platform: linux/amd64,linux/arm64
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
+        pushImage: ${{ github.event_name == 'push' }}
+        skipLogin: ${{ github.event_name != 'push' }}
+        username: ${{ github.event_name == 'push' && github.actor || '' }}
+        password: ${{ github.event_name == 'push' && secrets.GITHUB_TOKEN || '' }}
