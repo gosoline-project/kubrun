@@ -3,8 +3,8 @@ module github.com/gosoline-project/kubrun
 go 1.26.11
 
 require (
-	github.com/gosoline-project/httpserver v0.7.0
-	github.com/justtrackio/gosoline v0.71.0
+	github.com/gosoline-project/httpserver v0.7.2-0.20261211071431-ed41413b4a7b
+	github.com/justtrackio/gosoline v0.71.4-0.20261211071134-a4ff4f6cacb1
 	k8s.io/api v0.34.1
 	k8s.io/apimachinery v0.34.1
 	k8s.io/client-go v0.34.1
